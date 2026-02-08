@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Test de Verbos Irregulares - 6º Primaria</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            animation: fadeInDown 0.8s ease;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .mode-selector {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .mode-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .mode-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .mode-btn.active {
+            background: #ffd700;
+            color: #333;
+        }
+        
+        .mode-btn:not(.active) {
+            background: white;
+            color: #667eea;
+        }
+        
+        .game-container {
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: fadeInUp 0.8s ease;
+            min-height: 500px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            color: #666;
+            align-items: center;
+        }
+        
+        .sound-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f0f4ff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sound-toggle:hover {
+            background: #e0e8ff;
+        }
+        
+        .sound-toggle.muted {
+            opacity: 0.5;
+        }
+        
+        .question-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .verb-display-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .verb-display {
+            font-size: 3em;
+            color: #667eea;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .speak-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .speak-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        .speak-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .speak-btn.speaking {
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7); }
+            50% { box-shadow: 0 0 0 20px rgba(102, 126, 234, 0); }
+        }
+        
+        .pronunciation-guide {
+            font-size: 1.1em;
+            color: #888;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        
+        .question-text {
+            font-size: 1.3em;
+            color: #555;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .verb-input {
+            padding: 15px 25px;
+            font-size: 1.3em;
+            border: 3px solid #ddd;
+            border-radius: 15px;
+            text-align: center;
+            text-transform: lowercase;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            min-width: 150px;
+        }
+        
+        .verb-input:focus {
+            outline: none;
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+        
+        .verb-input.correct {
+            border-color: #4ade80;
+            background: #dcfce7;
+            animation: correctPulse 0.5s ease;
+        }
+        
+        .verb-input.wrong {
+            border-color: #f87171;
+            background: #fee2e2;
+            animation: shake 0.5s ease;
+        }
+        
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .option-btn {
+            padding: 20px;
+            font-size: 1.2em;
+            border: 3px solid #e0e0e0;
+            border-radius: 15px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-weight: 600;
+            text-transform: lowercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .option-btn:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateY(-2px);
+        }
+        
+        .option-btn.correct {
+            background: #dcfce7;
+            border-color: #4ade80;
+            color: #166534;
+            animation: correctPulse 0.5s ease;
+        }
+        
+        .option-btn.wrong {
+            background: #fee2e2;
+            border-color: #f87171;
+            color: #991b1b;
+            animation: shake 0.5s ease;
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 1.2em;
+            font-weight: 600;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .feedback.show {
+            display: block;
+        }
+        
+        .feedback.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .feedback.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .score-display {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(#4ade80 var(--score-deg), #e0e0e0 0deg);
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .score-circle::before {
+            content: '';
+            width: 160px;
+            height: 160px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .score-text {
+            position: relative;
+            font-size: 3em;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        .score-message {
+            font-size: 1.5em;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        
+        .verb-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.9em;
+        }
+        
+        .verb-table th,
+        .verb-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .verb-table th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .verb-table tr:hover {
+            background: #f5f7fa;
+        }
+        
+        .table-speak-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 0.9em;
+            margin-left: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .table-speak-btn:hover {
+            background: #764ba2;
+            transform: scale(1.1);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .emoji {
+            font-size: 1.5em;
+            margin: 0 5px;
+        }
+        
+        .hint-btn {
+            background: #ffd700;
+            color: #333;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hint-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .hint-text {
+            margin-top: 10px;
+            color: #666;
+            font-style: italic;
+            display: none;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .pronunciation-section {
+            background: #f0f4ff;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .pronunciation-title {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .pronunciation-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .pronunciation-btn {
+            padding: 12px 25px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .pronunciation-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8em; }
+            .verb-display { font-size: 2em; }
+            .game-container { padding: 20px; }
+            .speak-btn { width: 50px; height: 50px; font-size: 1.2em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Test de Verbos Irregulares</h1>
+            <p class="subtitle">¡Prepara tu examen de 6º de Primaria!</p>
+        </header>
+        
+        <div class="mode-selector">
+            <button class="mode-btn active" onclick="setMode('complete')">✏️ Completar</button>
+            <button class="mode-btn" onclick="setMode('quiz')">🎲 Opciones</button>
+            <button class="mode-btn" onclick="setMode('table')">📚 Estudiar</button>
+            <button class="mode-btn" onclick="setMode('pronunciation')">🔊 Pronunciación</button>
+        </div>
+        
+        <div class="game-container">
+            <!-- Pantalla de estudio -->
+            <div id="studySection" class="hidden">
+                <h2 style="text-align: center; margin-bottom: 20px; color: #667eea;">📚 Tabla de Verbos Irregulares</h2>
+                <p style="text-align: center; color: #666; margin-bottom: 20px;">Haz clic en 🔊 para escuchar la pronunciación</p>
+                <table class="verb-table">
+                    <thead>
+                        <tr>
+                            <th>Base Form</th>
+                            <th>Simple Past</th>
+                            <th>Past Participle</th>
+                            <th>Significado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="verbTableBody"></tbody>
+                </table>
+            </div>
+            
+            <!-- Pantalla de pronunciación -->
+            <div id="pronunciationSection" class="hidden">
+                <h2 style="text-align: center; margin-bottom: 20px; color: #667eea;">🔊 Práctica de Pronunciación</h2>
+                <p style="text-align: center; color: #666; margin-bottom: 30px;">Escucha y repite cada forma del verbo</p>
+                <div id="pronunciationList"></div>
+            </div>
+            
+            <!-- Pantalla de juego -->
+            <div id="gameSection">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+                
+                <div class="stats">
+                    <span>Pregunta <span id="currentQuestion">1</span> de <span id="totalQuestions">10</span></span>
+                    <div class="sound-toggle" id="soundToggle" onclick="toggleSound()">
+                        <span id="soundIcon">🔊</span>
+                        <span id="soundText">Sonido ON</span>
+                    </div>
+                    <span>⭐ Puntos: <span id="score">0</span></span>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question-text" id="questionText">Escribe el Simple Past y Past Participle:</div>
+                    <div class="verb-display-container">
+                        <div class="verb-display" id="verbDisplay">EAT</div>
+                        <button class="speak-btn" id="mainSpeakBtn" onclick="speakCurrentVerb()" title="Escuchar pronunciación">
+                            🔊
+                        </button>
+                    </div>
+                    <div class="pronunciation-guide" id="pronunciationGuide"></div>
+                    <button class="hint-btn" onclick="showHint()">💡 Pista</button>
+                    <div class="hint-text" id="hintText"></div>
+                </div>
+                
+                <!-- Modo completar -->
+                <div id="completeMode">
+                    <div class="input-group">
+                        <div>
+                            <label style="display: block; margin-bottom: 5px; color: #666; font-weight: 600;">Simple Past</label>
+                            <input type="text" class="verb-input" id="pastInput" placeholder="escribe aquí..." autocomplete="off">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 5px; color: #666; font-weight: 600;">Past Participle</label>
+                            <input type="text" class="verb-input" id="participleInput" placeholder="escribe aquí..." autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Modo quiz -->
+                <div id="quizMode" class="hidden">
+                    <div class="options-grid" id="optionsGrid"></div>
+                </div>
+                
+                <div class="input-group" style="margin-top: 25px;">
+                    <button class="btn btn-primary" id="checkBtn" onclick="checkAnswer()">Comprobar ✓</button>
+                    <button class="btn btn-success hidden" id="nextBtn" onclick="nextQuestion()">Siguiente →</button>
+                </div>
+                
+                <div class="feedback" id="feedback"></div>
+                
+                <!-- Sección de pronunciación de respuestas -->
+                <div class="pronunciation-section hidden" id="answerPronunciation">
+                    <div class="pronunciation-title">🔊 Escucha la pronunciación correcta:</div>
+                    <div class="pronunciation-buttons" id="pronunciationButtons"></div>
+                </div>
+            </div>
+            
+            <!-- Pantalla final -->
+            <div id="endScreen" class="hidden score-display">
+                <h2 style="color: #667eea; margin-bottom: 20px;">¡Test Completado! 🎉</h2>
+                <div class="score-circle" id="scoreCircle">
+                    <div class="score-text" id="finalScore">0%</div>
+                </div>
+                <div class="score-message" id="scoreMessage"></div>
+                <button class="btn btn-primary" onclick="restartGame()">Jugar de Nuevo ↺</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de los verbos con guías de pronunciación aproximadas
+        const verbs = [
+            { base: 'eat', past: 'ate', participle: 'eaten', meaning: 'comer', pron: { base: '/iːt/', past: '/et/', participle: '/ˈiːtən/' } },
+            { base: 'fall', past: 'fell', participle: 'fallen', meaning: 'caer', pron: { base: '/fɔːl/', past: '/fel/', participle: '/ˈfɔːlən/' } },
+            { base: 'feel', past: 'felt', participle: 'felt', meaning: 'sentir', pron: { base: '/fiːl/', past: '/felt/', participle: '/felt/' } },
+            { base: 'fight', past: 'fought', participle: 'fought', meaning: 'pelear', pron: { base: '/faɪt/', past: '/fɔːt/', participle: '/fɔːt/' } },
+            { base: 'find', past: 'found', participle: 'found', meaning: 'encontrar', pron: { base: '/faɪnd/', past: '/faʊnd/', participle: '/faʊnd/' } },
+            { base: 'fly', past: 'flew', participle: 'flown', meaning: 'volar', pron: { base: '/flaɪ/', past: '/fluː/', participle: '/fləʊn/' } },
+            { base: 'forbid', past: 'forbade', participle: 'forbidden', meaning: 'prohibir', pron: { base: '/fəˈbɪd/', past: '/fəˈbeɪd/', participle: '/fəˈbɪdn/' } },
+            { base: 'forget', past: 'forgot', participle: 'forgotten', meaning: 'olvidar', pron: { base: '/fəˈɡet/', past: '/fəˈɡɒt/', participle: '/fəˈɡɒtn/' } },
+            { base: 'freeze', past: 'froze', participle: 'frozen', meaning: 'congelar', pron: { base: '/friːz/', past: '/frəʊz/', participle: '/ˈfrəʊzn/' } },
+            { base: 'get', past: 'got', participle: 'got', meaning: 'conseguir', pron: { base: '/ɡet/', past: '/ɡɒt/', participle: '/ɡɒt/' } },
+            { base: 'give', past: 'gave', participle: 'given', meaning: 'dar', pron: { base: '/ɡɪv/', past: '/ɡeɪv/', participle: '/ˈɡɪvn/' } },
+            { base: 'go', past: 'went', participle: 'gone', meaning: 'ir', pron: { base: '/ɡəʊ/', past: '/went/', participle: '/ɡɒn/' } },
+            { base: 'have', past: 'had', participle: 'had', meaning: 'tener', pron: { base: '/hæv/', past: '/hæd/', participle: '/hæd/' } },
+            { base: 'hear', past: 'heard', participle: 'heard', meaning: 'escuchar', pron: { base: '/hɪər/', past: '/hɜːd/', participle: '/hɜːd/' } },
+            { base: 'hide', past: 'hid', participle: 'hidden', meaning: 'esconder', pron: { base: '/haɪd/', past: '/hɪd/', participle: '/ˈhɪdn/' } },
+            { base: 'hit', past: 'hit', participle: 'hit', meaning: 'golpear/pegar', pron: { base: '/hɪt/', past: '/hɪt/', participle: '/hɪt/' } },
+            { base: 'keep', past: 'kept', participle: 'kept', meaning: 'mantener', pron: { base: '/kiːp/', past: '/kept/', participle: '/kept/' } }
+        ];
+        
+        let currentMode = 'complete';
+        let currentQuestion = 0;
+        let score = 0;
+        let currentVerb = null;
+        let questionType = '';
+        let shuffledVerbs = [];
+        let soundEnabled = true;
+        let synth = window.speechSynthesis;
+        let voices = [];
+        
+        // Cargar voces disponibles
+        function loadVoices() {
+            voices = synth.getVoices();
+        }
+        
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = loadVoices;
+        }
+        
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+        
+        function setMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Ocultar todas las secciones
+            document.getElementById('gameSection').classList.add('hidden');
+            document.getElementById('endScreen').classList.add('hidden');
+            document.getElementById('studySection').classList.add('hidden');
+            document.getElementById('pronunciationSection').classList.add('hidden');
+            
+            if (mode === 'table') {
+                document.getElementById('studySection').classList.remove('hidden');
+                fillTable();
+            } else if (mode === 'pronunciation') {
+                document.getElementById('pronunciationSection').classList.remove('hidden');
+                fillPronunciationSection();
+            } else {
+                document.getElementById('gameSection').classList.remove('hidden');
+                restartGame();
+            }
+            
+            if (mode === 'complete') {
+                document.getElementById('completeMode').classList.remove('hidden');
+                document.getElementById('quizMode').classList.add('hidden');
+            } else if (mode === 'quiz') {
+                document.getElementById('completeMode').classList.add('hidden');
+                document.getElementById('quizMode').classList.remove('hidden');
+            }
+        }
+        
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const toggle = document.getElementById('soundToggle');
+            const icon = document.getElementById('soundIcon');
+            const text = document.getElementById('soundText');
+            
+            if (soundEnabled) {
+                toggle.classList.remove('muted');
+                icon.textContent = '🔊';
+                text.textContent = 'Sonido ON';
+            } else {
+                toggle.classList.add('muted');
+                icon.textContent = '🔇';
+                text.textContent = 'Sonido OFF';
+            }
+        }
+        
+        function speak(text, rate = 0.8) {
+            if (!soundEnabled || !synth) return;
+            
+            // Cancelar cualquier speech anterior
+            synth.cancel();
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = rate;
+            utterance.pitch = 1;
+            utterance.lang = 'en-US';
+            
+            // Intentar usar una voz en inglés si está disponible
+            const englishVoice = voices.find(voice => voice.lang.includes('en'));
+            if (englishVoice) {
+                utterance.voice = englishVoice;
+            }
+            
+            // Añadir clase speaking al botón
+            const btn = document.getElementById('mainSpeakBtn');
+            if (btn) {
+                btn.classList.add('speaking');
+                utterance.onend = () => btn.classList.remove('speaking');
+            }
+            
+            synth.speak(utterance);
+        }
+        
+        function speakCurrentVerb() {
+            if (!currentVerb) return;
+            
+            let textToSpeak = currentVerb.base;
+            
+            // En modo complete, leer las tres formas
+            if (currentMode === 'complete') {
+                textToSpeak = `${currentVerb.base}, ${currentVerb.past}, ${currentVerb.participle}`;
+            } else if (currentMode === 'quiz') {
+                // En modo quiz, depende de la pregunta
+                if (questionType === 'past') {
+                    textToSpeak = currentVerb.past;
+                } else {
+                    textToSpeak = currentVerb.participle;
+                }
+            }
+            
+            speak(textToSpeak);
+        }
+        
+        function speakWord(word) {
+            speak(word);
+        }
+        
+        function fillTable() {
+            const tbody = document.getElementById('verbTableBody');
+            tbody.innerHTML = verbs.map(v => `
+                <tr>
+                    <td>
+                        <strong>${v.base}</strong>
+                        <button class="table-speak-btn" onclick="speakWord('${v.base}')" title="Escuchar">🔊</button>
+                        <br><small style="color: #888;">${v.pron.base}</small>
+                    </td>
+                    <td>
+                        ${v.past}
+                        <button class="table-speak-btn" onclick="speakWord('${v.past}')" title="Escuchar">🔊</button>
+                        <br><small style="color: #888;">${v.pron.past}</small>
+                    </td>
+                    <td>
+                        ${v.participle}
+                        <button class="table-speak-btn" onclick="speakWord('${v.participle}')" title="Escuchar">🔊</button>
+                        <br><small style="color: #888;">${v.pron.participle}</small>
+                    </td>
+                    <td>${v.meaning}</td>
+                </tr>
+            `).join('');
+        }
+        
+        function fillPronunciationSection() {
+            const container = document.getElementById('pronunciationList');
+            container.innerHTML = verbs.map(v => `
+                <div style="background: #f8f9fa; border-radius: 15px; padding: 20px; margin-bottom: 15px; border-left: 5px solid #667eea;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                        <div style="font-size: 1.3em; color: #667eea; font-weight: 700;">${v.base.toUpperCase()} <span style="color: #888; font-size: 0.7em; font-weight: 400;">${v.pron.base}</span></div>
+                        <div style="color: #666; font-style: italic;">${v.meaning}</div>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap;">
+                        <button class="pronunciation-btn" onclick="speakWord('${v.base}')">
+                            🔊 Base: ${v.base} <small>${v.pron.base}</small>
+                        </button>
+                        <button class="pronunciation-btn" onclick="speakWord('${v.past}')">
+                            🔊 Past: ${v.past} <small>${v.pron.past}</small>
+                        </button>
+                        <button class="pronunciation-btn" onclick="speakWord('${v.participle}')">
+                            🔊 Participle: ${v.participle} <small>${v.pron.participle}</small>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function initGame() {
+            shuffledVerbs = shuffleArray(verbs).slice(0, 10);
+            currentQuestion = 0;
+            score = 0;
+            updateStats();
+            loadQuestion();
+        }
+        
+        function loadQuestion() {
+            currentVerb = shuffledVerbs[currentQuestion];
+            document.getElementById('verbDisplay').textContent = currentVerb.base;
+            document.getElementById('pronunciationGuide').textContent = currentVerb.pron.base;
+            document.getElementById('hintText').style.display = 'none';
+            document.getElementById('hintText').textContent = `Significado: ${currentVerb.meaning}`;
+            document.getElementById('answerPronunciation').classList.add('hidden');
+            
+            // Reset inputs
+            document.querySelectorAll('.verb-input').forEach(input => {
+                input.value = '';
+                input.classList.remove('correct', 'wrong');
+                input.disabled = false;
+            });
+            
+            document.getElementById('feedback').classList.remove('show');
+            document.getElementById('checkBtn').classList.remove('hidden');
+            document.getElementById('nextBtn').classList.add('hidden');
+            
+            if (currentMode === 'complete') {
+                document.getElementById('questionText').textContent = 'Escribe el Simple Past y Past Participle:';
+                document.getElementById('pastInput').focus();
+            } else if (currentMode === 'quiz') {
+                generateQuizOptions();
+            }
+            
+            // Autoplay pronunciation if sound is enabled
+            setTimeout(() => {
+                if (soundEnabled && currentMode === 'complete') {
+                    speak(currentVerb.base);
+                }
+            }, 500);
+            
+            updateProgress();
+        }
+        
+        function generateQuizOptions() {
+            const types = ['past', 'participle'];
+            questionType = types[Math.floor(Math.random() * types.length)];
+            
+            if (questionType === 'past') {
+                document.getElementById('questionText').textContent = `¿Cuál es el Simple Past de "${currentVerb.base}"?`;
+                document.getElementById('pronunciationGuide').textContent = `Respuesta: ${currentVerb.pron.past}`;
+            } else {
+                document.getElementById('questionText').textContent = `¿Cuál es el Past Participle de "${currentVerb.base}"?`;
+                document.getElementById('pronunciationGuide').textContent = `Respuesta: ${currentVerb.pron.participle}`;
+            }
+            
+            // Autoplay
+            setTimeout(() => {
+                if (soundEnabled) {
+                    speak(currentVerb.base);
+                }
+            }, 500);
+            
+            // Generar opciones
+            const correctAnswer = questionType === 'past' ? currentVerb.past : currentVerb.participle;
+            const wrongAnswers = [];
+            
+            const otherVerbs = verbs.filter(v => v.base !== currentVerb.base);
+            const shuffledWrong = shuffleArray(otherVerbs);
+            
+            for (let i = 0; i < 3 && i < shuffledWrong.length; i++) {
+                const wrongVerb = shuffledWrong[i];
+                const wrongAnswer = questionType === 'past' ? wrongVerb.past : wrongVerb.participle;
+                if (wrongAnswer !== correctAnswer) {
+                    wrongAnswers.push(wrongAnswer);
+                }
+            }
+            
+            const options = shuffleArray([correctAnswer, ...wrongAnswers]);
+            
+            const grid = document.getElementById('optionsGrid');
+            grid.innerHTML = options.map(opt => `
+                <button class="option-btn" onclick="selectOption(this, '${opt}', '${correctAnswer}')">
+                    ${opt}
+                    <span style="font-size: 0.8em; opacity: 0.6;">🔊</span>
+                </button>
+            `).join('');
+        }
+        
+        function selectOption(btn, selected, correct) {
+            // Deshabilitar todos los botones
+            document.querySelectorAll('.option-btn').forEach(b => {
+                b.disabled = true;
+                if (b.textContent.includes(correct)) {
+                    b.classList.add('correct');
+                }
+            });
+            
+            const feedback = document.getElementById('feedback');
+            
+            if (selected === correct) {
+                score += 10;
+                btn.classList.add('correct');
+                feedback.textContent = `¡Correcto! 🎉 "${currentVerb.base}" → ${questionType === 'past' ? 'Simple Past' : 'Past Participle'}: ${correct}`;
+                feedback.className = 'feedback show success';
+                
+                // Pronunciar la respuesta correcta
+                setTimeout(() => speak(correct), 500);
+            } else {
+                btn.classList.add('wrong');
+                feedback.textContent = `Incorrecto 😔 La respuesta correcta es: ${correct}`;
+                feedback.className = 'feedback show error';
+                
+                // Pronunciar la respuesta correcta
+                setTimeout(() => speak(correct), 500);
+            }
+            
+            updateStats();
+            document.getElementById('checkBtn').classList.add('hidden');
+            document.getElementById('nextBtn').classList.remove('hidden');
+        }
+        
+        function showHint() {
+            document.getElementById('hintText').style.display = 'block';
+        }
+        
+        function checkAnswer() {
+            if (currentMode === 'complete') {
+                const pastInput = document.getElementById('pastInput');
+                const participleInput = document.getElementById('participleInput');
+                
+                const pastCorrect = pastInput.value.trim().toLowerCase() === currentVerb.past;
+                const participleCorrect = participleInput.value.trim().toLowerCase() === currentVerb.participle;
+                
+                pastInput.disabled = true;
+                participleInput.disabled = true;
+                
+                const feedback = document.getElementById('feedback');
+                
+                if (pastCorrect && participleCorrect) {
+                    score += 10;
+                    pastInput.classList.add('correct');
+                    participleInput.classList.add('correct');
+                    feedback.textContent = `¡Perfecto! 🌟 ${currentVerb.base} → ${currentVerb.past} → ${currentVerb.participle}`;
+                    feedback.className = 'feedback show success';
+                } else if (pastCorrect || participleCorrect) {
+                    score += 5;
+                    if (pastCorrect) pastInput.classList.add('correct');
+                    else {
+                        pastInput.classList.add('wrong');
+                        pastInput.value = currentVerb.past;
+                    }
+                    
+                    if (participleCorrect) participleInput.classList.add('correct');
+                    else {
+                        participleInput.classList.add('wrong');
+                        participleInput.value = currentVerb.participle;
+                    }
+                    
+                    feedback.textContent = `¡Casi! ${!pastCorrect ? 'Simple Past' : 'Past Participle'} incorrecto. Respuesta: ${currentVerb.past} - ${currentVerb.participle}`;
+                    feedback.className = 'feedback show error';
+                } else {
+                    pastInput.classList.add('wrong');
+                    participleInput.classList.add('wrong');
+                    pastInput.value = currentVerb.past;
+                    participleInput.value = currentVerb.participle;
+                    feedback.textContent = `Incorrecto. La respuesta correcta es: ${currentVerb.past} - ${currentVerb.participle}`;
+                    feedback.className = 'feedback show error';
+                }
+                
+                // Mostrar botones de pronunciación
+                showPronunciationButtons();
+                
+                updateStats();
+                document.getElementById('checkBtn').classList.add('hidden');
+                document.getElementById('nextBtn').classList.remove('hidden');
+            }
+        }
+        
+        function showPronunciationButtons() {
+            const container = document.getElementById('answerPronunciation');
+            const buttonsDiv = document.getElementById('pronunciationButtons');
+            
+            buttonsDiv.innerHTML = `
+                <button class="pronunciation-btn" onclick="speakWord('${currentVerb.base}')">
+                    🔊 ${currentVerb.base} <small>${currentVerb.pron.base}</small>
+                </button>
+                <button class="pronunciation-btn" onclick="speakWord('${currentVerb.past}')">
+                    🔊 ${currentVerb.past} <small>${currentVerb.pron.past}</small>
+                </button>
+                <button class="pronunciation-btn" onclick="speakWord('${currentVerb.participle}')">
+                    🔊 ${currentVerb.participle} <small>${currentVerb.pron.participle}</small>
+                </button>
+            `;
+            
+            container.classList.remove('hidden');
+            
+            // Autoplay las tres formas
+            setTimeout(() => {
+                if (soundEnabled) {
+                    speak(`${currentVerb.base}, ${currentVerb.past}, ${currentVerb.participle}`);
+                }
+            }, 1000);
+        }
+        
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < shuffledVerbs.length) {
+                loadQuestion();
+            } else {
+                showEndScreen();
+            }
+        }
+        
+        function showEndScreen() {
+            document.getElementById('gameSection').classList.add('hidden');
+            document.getElementById('endScreen').classList.remove('hidden');
+            
+            const percentage = Math.round((score / (shuffledVerbs.length * 10)) * 100);
+            const degrees = (percentage / 100) * 360;
+            
+            document.getElementById('scoreCircle').style.setProperty('--score-deg', degrees + 'deg');
+            document.getElementById('finalScore').textContent = percentage + '%';
+            
+            let message = '';
+            if (percentage >= 90) {
+                message = '¡Excelente! 🏆 Eres un experto en verbos irregulares';
+                speak('Excellent! You are an expert in irregular verbs!');
+            } else if (percentage >= 70) {
+                message = '¡Muy bien! 👍 Vas por buen camino';
+                speak('Very good! You are on the right track!');
+            } else if (percentage >= 50) {
+                message = '¡Bien! 💪 Sigue practicando';
+                speak('Good! Keep practicing!');
+            } else {
+                message = 'Necesitas más práctica 📚 ¡No te rindas!';
+                speak('Keep practicing! Do not give up!');
+            }
+            
+            document.getElementById('scoreMessage').textContent = message;
+        }
+        
+        function restartGame() {
+            document.getElementById('endScreen').classList.add('hidden');
+            document.getElementById('gameSection').classList.remove('hidden');
+            initGame();
+        }
+        
+        function updateStats() {
+            document.getElementById('currentQuestion').textContent = currentQuestion + 1;
+            document.getElementById('totalQuestions').textContent = shuffledVerbs.length;
+            document.getElementById('score').textContent = score;
+        }
+        
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / shuffledVerbs.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+        
+        // Event listeners para inputs
+        document.getElementById('participleInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') checkAnswer();
+        });
+        
+        document.getElementById('pastInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('participleInput').focus();
+            }
+        });
+        
+        // Inicializar voces al cargar
+        window.addEventListener('load', () => {
+            loadVoices();
+            initGame();
+        });
+    </script>
+</body>
+</html>
